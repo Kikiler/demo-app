@@ -30,10 +30,10 @@ En production, la VM **ne contient ni le code source, ni Node.js** : uniquement 
 ```bash
 cd /opt/ecam-demo
 # Copiez docker-compose.prod.yml et créez votre .env à partir de .env.example
+#scp -P 62205 /chemin/local/fichier utilisateur@ip_de_la_vm:/chemin/sur/la/vm/
 cp .env.example .env
 chmod 600 .env
 nano .env
-scp -P 2222 /chemin/local/fichier utilisateur@ip_de_la_vm:/chemin/sur/la/vm/
 ```
 
 Dans `.env`, renseignez au minimum :
