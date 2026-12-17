@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { advertisements } from "@/db/schema";
+import { SerializedAd } from "@/components/AdBoard";
 
 export const dynamic = "force-dynamic";
 export default async function ListingsPage() {
@@ -13,7 +14,12 @@ export default async function ListingsPage() {
     const rows = await db
       .select()
       .from(advertisements)
-      .where(eq(advertisements.id, [id]));
+      .where(
+        eq(
+          advertisements.id,
+          Number(location.href.charAt(location.href.length - 1)),
+        ),
+      );
 
     initialAds = rows.map((row) => ({
       id: row.id,

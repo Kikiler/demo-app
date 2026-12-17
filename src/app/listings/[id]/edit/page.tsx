@@ -14,7 +14,12 @@ export default async function ListingsEditPage() {
     const rows = await db
       .select()
       .from(advertisements)
-      .where(eq(advertisements.id, [id]));
+      .where(
+        eq(
+          advertisements.id,
+          Number(location.href.charAt(location.href.length - 1)),
+        ),
+      );
 
     initialAds = rows.map((row) => ({
       id: row.id,
