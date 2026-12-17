@@ -29,18 +29,24 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="container">
-      <header className="header">
-        <h1>ECAM CI/CD Demo — TaskBoard</h1>
-        <p className="subtitle">
+    <main className="mx-auto max-w-[780px] px-5 py-10">
+      <header className="mb-6 rounded-[10px] border border-slate-300 border-l-[5px] border-l-sky-600 bg-white p-6">
+        <h1 className="mb-1.5 text-[1.65rem] font-bold text-slate-900">
+          ECAM CI/CD Demo — TaskBoard
+        </h1>
+        <p className="text-[0.92rem] text-slate-500">
           Next.js App Router + PostgreSQL 16 + Drizzle ORM + Docker + GitHub Actions
         </p>
-        <div className="badges">
-          <span className="badge badge-accent">
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-600">
             Version : <code>{version}</code>
           </span>
           <span
-            className={`badge ${dbConnected ? "badge-success" : "badge-danger"}`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+              dbConnected
+                ? "bg-emerald-50 text-emerald-600"
+                : "bg-red-50 text-red-600"
+            }`}
           >
             PostgreSQL : {dbConnected ? "Connecté" : "Indisponible"}
           </span>
@@ -49,7 +55,7 @@ export default async function HomePage() {
 
       <TaskBoard initialTasks={initialTasks} />
 
-      <footer className="footer">
+      <footer className="mt-6 text-center text-xs text-slate-500">
         Endpoint de santé : <code>GET /api/health</code> — Stockage persistant via
         volume Docker <code>pgdata</code>
       </footer>
