@@ -51,7 +51,7 @@ export function AdBoard() {
           className="cursor-pointer rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700"
           type="submit"
         >
-          Ajouter
+          Add product
         </button>
       </form>
     </section>
