@@ -3,8 +3,6 @@ name: "Phase 2 — CI/CD Build & SSH Deploy"
 # Activez ce workflow en Phase 2 (et désactivez 01-ci-build.yml)
 on:
   workflow_dispatch:
-  push:
-    branches: ["main"]
 
 env:
   REGISTRY: ghcr.io
