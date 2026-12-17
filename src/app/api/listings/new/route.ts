@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { desc } from "drizzle-orm";
 import { getDb } from "@/db";
 import { advertisements } from "@/db/schema";
 
